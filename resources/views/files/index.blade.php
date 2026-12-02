@@ -18,6 +18,14 @@
 
     <style>
         [x-cloak] { display: none !important; }
+        /* Page background: the rice-field photo, washed out with a light overlay so text and cards stay easy to read.
+           Make the picture stronger or fainter by changing the two .70 numbers (70% white; lower = more picture). */
+        body { background-color: #f8fafc; }
+        body::before {
+            content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+            background-image: linear-gradient(rgba(248, 250, 252, .65), rgba(248, 250, 252, .65)), url('{{ asset('images/background.jpg') }}');
+            background-size: cover; background-position: center bottom; background-repeat: no-repeat;
+        }
         .field-label { display: block; margin-bottom: .25rem; font-size: .7rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #64748b; }
         .field {
             width: 100%; border: 1px solid #e2e8f0; background: #f8fafc; border-radius: .75rem;
@@ -30,18 +38,21 @@
     </style>
 </head>
 
-<body class="bg-slate-50 font-sans text-slate-900 antialiased" x-data="indexer()" x-cloak>
+<body class="font-sans text-slate-900 antialiased" x-data="indexer()" x-cloak>
 
     {{-- Top bar. Upper right: login boxes for guests, account menu once signed in. --}}
     <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur">
         <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-            <a href="/" class="flex min-w-0 items-center gap-3">
-                <img src="{{ asset('images/philrice-logo.png') }}" alt="PhilRice logo" class="h-9 w-9 shrink-0 object-contain">
+            <div class="flex min-w-0 items-center gap-3">
+                <a href="/" class="shrink-0" aria-label="Stat Series Data Repository home">
+                    <img src="{{ asset('images/philrice-logo.png') }}" alt="PhilRice logo" class="h-9 w-9 object-contain">
+                </a>
                 <span class="leading-tight {{ auth()->check() ? 'hidden sm:block' : '' }}">
-                    <span class="block text-sm font-bold tracking-tight sm:text-base">STAT SERIES DATA REPOSITORY</span>
-                    <span class="hidden text-xs text-slate-500 sm:block">Prices · Productions · Imports · Exports</span>
+                    <a href="/" class="block text-sm font-bold tracking-tight sm:text-base">STAT SERIES DATA REPOSITORY</a>
+                    {{-- Plain text on purpose: not a link. --}}
+                    <span class="hidden text-xs text-slate-500 sm:block">Philippine Rice Research Institute</span>
                 </span>
-            </a>
+            </div>
 
             <div class="flex shrink-0 items-center gap-2">
                 @guest
@@ -179,7 +190,7 @@
                 <label class="lg:col-span-3">
                     <span class="field-label">Region</span>
                     <select class="field" x-model="filters.region" x-on:change="search(true)" :disabled="!regionApplies(filters.category)">
-                        <option value="" x-text="regionApplies(filters.category) ? 'All regions' : 'Productions only'"></option>
+                        <option value="" x-text="regionApplies(filters.category) ? 'All Regions' : 'Productions only'"></option>
                         <template x-for="region in regions" :key="region"><option :value="region" x-text="region"></option></template>
                     </select>
                 </label>
@@ -428,7 +439,7 @@
     {{-- Upload dialog --}}
     <div x-show="uploading" x-transition.opacity class="fixed inset-0 z-50 grid place-items-center bg-slate-900/50 p-4 backdrop-blur-sm"
          x-on:keydown.escape.window="uploading = false" role="dialog" aria-modal="true" aria-labelledby="upload-title">
-        <form class="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl" x-on:submit.prevent="save()" x-on:click.outside="uploading = false" novalidate>
+        <form class="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl" x-on:submit.prevent="save()" novalidate>
             <div class="mb-5 flex items-start justify-between">
                 <div>
                     <h2 id="upload-title" class="text-xl font-bold tracking-tight" x-text="editingId ? 'Edit file information' : 'Add a file to the index'"></h2>
@@ -538,6 +549,7 @@
                     <span class="field-label">Region</span>
                     <select class="field" x-model="draft.region">
                         <option value="">Choose…</option>
+                        <option :value="allRegions" x-text="allRegions"></option>
                         <template x-for="region in regions" :key="region"><option :value="region" x-text="region"></option></template>
                     </select>
                     <span class="mt-1 block text-sm text-red-600" x-text="errors.region"></span>
@@ -559,7 +571,7 @@
     @can('administer')
     <div x-show="accountsOpen" x-transition.opacity class="fixed inset-0 z-50 grid place-items-center bg-slate-900/50 p-4 backdrop-blur-sm"
          x-on:keydown.escape.window="accountsOpen = false" role="dialog" aria-modal="true" aria-labelledby="accounts-title">
-        <div class="flex max-h-[92vh] w-full max-w-2xl flex-col rounded-3xl bg-white shadow-2xl" x-on:click.outside="accountsOpen = false">
+        <div class="flex max-h-[92vh] w-full max-w-2xl flex-col rounded-3xl bg-white shadow-2xl">
             <div class="flex items-start justify-between p-6 pb-3">
                 <div>
                     <h2 id="accounts-title" class="text-xl font-bold tracking-tight">Accounts</h2>
@@ -687,7 +699,18 @@
             <div class="min-h-[10rem] flex-1 overflow-auto p-5 pt-3">
                 <p class="text-sm text-slate-500" x-show="viewer.loading">Loading the file…</p>
                 <p class="rounded-xl bg-red-50 px-3 py-2 text-sm font-medium text-red-700" x-show="viewer.error" x-text="viewer.error"></p>
-                <div x-ref="viewerBody" class="overflow-auto rounded-xl border border-slate-200"></div>
+
+                {{-- Google Sheets view: the spreadsheet is drawn by Google, so formatting, merged cells and every sheet stay intact. --}}
+                <div x-show="viewer.frameUrl" class="space-y-2">
+                    <iframe x-ref="viewerFrame" title="Spreadsheet preview" class="h-[70vh] w-full rounded-xl border border-slate-200 bg-white"
+                            referrerpolicy="no-referrer" loading="lazy"></iframe>
+                    <p class="text-xs text-slate-500">
+                        Shown with Google Sheets. If the preview stays blank,
+                        <button type="button" class="font-semibold text-emerald-700 underline" x-on:click="openSpreadsheet(viewer.file, true)">show it as a table instead</button>.
+                    </p>
+                </div>
+
+                <div x-ref="viewerBody" x-show="!viewer.frameUrl" class="overflow-auto rounded-xl border border-slate-200"></div>
             </div>
         </div>
     </div>
@@ -708,12 +731,13 @@
             const spreadsheetTypes = ['csv', 'xls', 'xlsx', 'ods'];
             const browserTypes = ['pdf', 'txt', 'json'];
             const spreadsheetScript = 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
-            const swatches = { prices: 'bg-amber-500', productions: 'bg-emerald-600', imports: 'bg-sky-500', exports: 'bg-violet-500' };
+            const swatches = { prices: 'bg-amber-500', productions: 'bg-emerald-600', imports: 'bg-sky-500', exports: 'bg-violet-500', others: 'bg-rose-500' };
 
             return {
                 categories: boot.categories,
                 periods: boot.periods,
                 regions: boot.regions,
+                allRegions: boot.allRegions,
                 extensions: boot.extensions,
                 maxMb: boot.maxMb,
                 appMaxMb: boot.appMaxMb,
@@ -724,7 +748,7 @@
                 loginOpen: !!boot.loginFailed,
                 showDeleted: false,
                 showLoginPassword: false, showAccountPassword: false,
-                viewer: { open: false, loading: false, title: '', error: '', note: '', sheetNames: [], active: 0 },
+                viewer: { open: false, loading: false, title: '', error: '', note: '', sheetNames: [], active: 0, frameUrl: '', file: null },
                 editingId: null, editingExtension: '',
                 accountsOpen: false, accountsTab: 'active', accounts: [], accountCounts: { active: 0, deleted: 0 },
                 accountsLoading: false, savingAccount: false, accountErrors: {},
@@ -1060,10 +1084,19 @@
                     });
                 },
 
-                async openSpreadsheet(file) {
-                    this.viewer = { open: true, loading: true, title: file.title, error: '', note: '', sheetNames: [], active: 0 };
+                async openSpreadsheet(file, forceTable = false) {
+                    this.viewer = { open: true, loading: true, title: file.title, error: '', note: '', sheetNames: [], active: 0, frameUrl: '', file };
                     viewerData.sheets = [];
                     this.$refs.viewerBody.replaceChildren();
+
+                    // Excel files open in Google Sheets whenever Google can reach the file (a public address).
+                    if (file.sheets_url && !forceTable) {
+                        this.viewer.frameUrl = file.sheets_url;
+                        this.viewer.loading = false;
+                        this.$nextTick(() => { this.$refs.viewerFrame.src = file.sheets_url; });
+                        return;
+                    }
+                    if (this.$refs.viewerFrame) this.$refs.viewerFrame.src = 'about:blank';
 
                     try {
                         await this.loadScript(spreadsheetScript);
@@ -1076,10 +1109,8 @@
                             ? window.XLSX.read(new TextDecoder('utf-8').decode(buffer), { type: 'string' })
                             : window.XLSX.read(buffer, { type: 'array' });
 
-                        viewerData.sheets = workbook.SheetNames.map(name => ({
-                            name,
-                            rows: window.XLSX.utils.sheet_to_json(workbook.Sheets[name], { header: 1, defval: '', raw: false, blankrows: false }),
-                        }));
+                        // The sheets themselves are kept, so rows, columns and merged cells stay where the author put them.
+                        viewerData.sheets = workbook.SheetNames.map(name => ({ name, sheet: workbook.Sheets[name] }));
                         this.viewer.sheetNames = viewerData.sheets.map(sheet => sheet.name);
                         this.viewer.loading = false;
                         this.drawSheet();
@@ -1089,32 +1120,101 @@
                     }
                 },
 
-                /** Builds the table with textContent, so nothing inside a file can run as code. */
+                /** Draws the sheet as a spreadsheet grid (column letters, row numbers, merged cells). Uses textContent only, so nothing inside a file can run as code. */
                 drawSheet() {
                     const host = this.$refs.viewerBody;
                     host.replaceChildren();
-                    const sheet = viewerData.sheets[this.viewer.active];
-                    if (!sheet) return;
+                    const entry = viewerData.sheets[this.viewer.active];
+                    const worksheet = entry && entry.sheet;
+                    if (!worksheet || !worksheet['!ref']) { this.viewer.note = 'This sheet is empty.'; return; }
 
-                    const limit = 500;
-                    const table = document.createElement('table');
-                    table.className = 'min-w-full border-collapse text-left text-xs';
+                    const XLSX = window.XLSX;
+                    const range = XLSX.utils.decode_range(worksheet['!ref']);
+                    const rowLimit = 1000, columnLimit = 100;
+                    const lastRow = Math.min(range.e.r, range.s.r + rowLimit - 1);
+                    const lastColumn = Math.min(range.e.c, range.s.c + columnLimit - 1);
 
-                    sheet.rows.slice(0, limit).forEach((row, index) => {
-                        const line = document.createElement('tr');
-                        row.slice(0, 60).forEach(cell => {
-                            const box = document.createElement(index === 0 ? 'th' : 'td');
-                            box.className = index === 0
-                                ? 'sticky top-0 whitespace-nowrap border-b border-slate-200 bg-slate-100 px-3 py-2 font-semibold'
-                                : 'whitespace-nowrap border-b border-slate-100 px-3 py-1.5';
-                            box.textContent = String(cell);
-                            line.appendChild(box);
+                    // Merged cells: the first cell gets rowspan/colspan, the cells it covers are skipped.
+                    const mergeStarts = new Map();
+                    const covered = new Set();
+                    (worksheet['!merges'] || []).forEach(merge => {
+                        mergeStarts.set(merge.s.r + ',' + merge.s.c, {
+                            rows: Math.min(merge.e.r, lastRow) - merge.s.r + 1,
+                            columns: Math.min(merge.e.c, lastColumn) - merge.s.c + 1,
                         });
-                        table.appendChild(line);
+                        for (let r = merge.s.r; r <= Math.min(merge.e.r, lastRow); r++) {
+                            for (let c = merge.s.c; c <= Math.min(merge.e.c, lastColumn); c++) {
+                                if (r !== merge.s.r || c !== merge.s.c) covered.add(r + ',' + c);
+                            }
+                        }
                     });
 
+                    const columnInfo = worksheet['!cols'] || [];
+                    const rowInfo = worksheet['!rows'] || [];
+                    const table = document.createElement('table');
+                    table.className = 'border-collapse text-left text-xs';
+                    table.style.tableLayout = 'fixed';
+
+                    const colgroup = document.createElement('colgroup');
+                    const cornerColumn = document.createElement('col');
+                    cornerColumn.style.width = '3rem';
+                    colgroup.appendChild(cornerColumn);
+                    for (let c = range.s.c; c <= lastColumn; c++) {
+                        const column = document.createElement('col');
+                        const info = columnInfo[c];
+                        const width = info && (info.wpx || (info.wch ? info.wch * 7 + 5 : 0));
+                        column.style.width = Math.min(Math.max(width || 96, 48), 420) + 'px';
+                        if (info && info.hidden) column.style.visibility = 'collapse';
+                        colgroup.appendChild(column);
+                    }
+                    table.appendChild(colgroup);
+
+                    const head = document.createElement('tr');
+                    const corner = document.createElement('th');
+                    corner.className = 'sticky left-0 top-0 z-20 border border-slate-200 bg-slate-100';
+                    head.appendChild(corner);
+                    for (let c = range.s.c; c <= lastColumn; c++) {
+                        const letter = document.createElement('th');
+                        letter.className = 'sticky top-0 z-10 border border-slate-200 bg-slate-100 px-2 py-1 text-center font-semibold text-slate-500';
+                        letter.textContent = XLSX.utils.encode_col(c);
+                        head.appendChild(letter);
+                    }
+                    const thead = document.createElement('thead');
+                    thead.appendChild(head);
+                    table.appendChild(thead);
+
+                    const body = document.createElement('tbody');
+                    for (let r = range.s.r; r <= lastRow; r++) {
+                        if (rowInfo[r] && rowInfo[r].hidden) continue;
+                        const line = document.createElement('tr');
+                        const number = document.createElement('th');
+                        number.className = 'sticky left-0 z-10 border border-slate-200 bg-slate-100 px-2 py-1 text-center font-medium text-slate-500';
+                        number.textContent = String(r + 1);
+                        line.appendChild(number);
+
+                        for (let c = range.s.c; c <= lastColumn; c++) {
+                            const key = r + ',' + c;
+                            if (covered.has(key)) continue;
+                            const cell = worksheet[XLSX.utils.encode_cell({ r, c })];
+                            const box = document.createElement('td');
+                            box.className = 'overflow-hidden border border-slate-200 px-2 py-1 align-top whitespace-pre-wrap break-words';
+                            if (cell && cell.t === 'n') box.classList.add('text-right');
+                            const merge = mergeStarts.get(key);
+                            if (merge) {
+                                if (merge.rows > 1) box.rowSpan = merge.rows;
+                                if (merge.columns > 1) box.colSpan = merge.columns;
+                                box.classList.add('text-center', 'font-semibold');
+                            }
+                            box.textContent = cell ? (cell.w !== undefined ? cell.w : (cell.v !== undefined && cell.v !== null ? String(cell.v) : '')) : '';
+                            line.appendChild(box);
+                        }
+                        body.appendChild(line);
+                    }
+                    table.appendChild(body);
                     host.appendChild(table);
-                    this.viewer.note = sheet.rows.length ? (sheet.rows.length > limit ? 'Showing the first ' + limit + ' of ' + sheet.rows.length + ' rows.' : sheet.rows.length + ' rows') : 'This sheet is empty.';
+
+                    const totalRows = range.e.r - range.s.r + 1;
+                    this.viewer.note = totalRows > rowLimit ? 'Showing the first ' + rowLimit + ' of ' + totalRows + ' rows.' : totalRows + ' rows';
                 },
 
                 // ----- Accounts (administrators) -----

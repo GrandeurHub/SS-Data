@@ -55,3 +55,9 @@ storage/app/public, so its direct /storage link stops working until it is restor
 Safety rules: an administrator cannot delete their own account or change their own role, so there is always one administrator left.
 
 Tests (optional): `php artisan test` runs tests/Feature/AccessControlTest.php, which checks the permission rules above.
+
+## Background picture
+
+The page background is `public/images/background.jpg`, shown under a light white overlay so text stays readable.
+To change how strong the picture is, edit the two `rgba(248, 250, 252, .70)` values in the `<style>` block of
+`resources/views/files/index.blade.php` (higher number = lighter picture). To use another picture, replace the jpg file.

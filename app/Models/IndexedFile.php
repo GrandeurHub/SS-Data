@@ -125,6 +125,35 @@ class IndexedFile extends Model
     }
 
     /**
+     * Google Sheets viewer address for Excel-type files, or null when Google cannot reach the file.
+     * Google fetches the file itself, so it needs the public/storage link on an address reachable from
+     * the internet; on localhost or a private network the page falls back to its built-in table view.
+     */
+    public function googleSheetsUrl(): ?string
+    {
+        if (! config('indexing.google_sheets_viewer') || ! in_array($this->extension, ['xls', 'xlsx', 'ods'], true)) {
+            return null;
+        }
+
+        if (! is_file(public_path('storage/'.$this->path))) {
+            return null; // Only the public link is open to Google; the login-protected preview route is not.
+        }
+
+        $url = asset('storage/'.$this->path);
+        $host = parse_url($url, PHP_URL_HOST);
+
+        if (! is_string($host) || $host === 'localhost' || str_ends_with($host, '.local') || str_ends_with($host, '.test')) {
+            return null;
+        }
+
+        if (filter_var($host, FILTER_VALIDATE_IP) && ! filter_var($host, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+            return null;
+        }
+
+        return 'https://docs.google.com/gview?embedded=1&url='.rawurlencode($url);
+    }
+
+    /**
      * A deleted file leaves the public/storage folder (so its direct link stops working) and waits on the
      * private "local" disk. storageDisk() already looks there, so restoring only has to move it back.
      */
@@ -176,6 +205,7 @@ class IndexedFile extends Model
             'deleted' => $this->deleted_at?->format('M j, Y'),
             'download_url' => route('files.download', $this),
             'view_url' => route('files.preview', $this),
+            'sheets_url' => $this->googleSheetsUrl(),
         ];
     }
 }

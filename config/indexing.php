@@ -41,6 +41,22 @@ return [
             'has_region' => false,
             'items' => ['Rice', 'Pesticides', 'Fertilizer'],
         ],
+        'others' => [
+            'label' => 'Others',
+            'has_region' => false,
+            'items' => [
+                'Annual Capita (1995-2016)',
+                'Consumer Price Index (CPI)',
+                'Distribution of Farms',
+                'Irrigation (NIA)',
+                'MOA and LOA Files',
+                'Number of Grain Trader',
+                'Products Damages and Losses',
+                'Rice Self Sufficiency Ratio',
+                'Seed Usage',
+                'Wages (Farmer)',
+            ],
+        ],
     ],
 
     'periods' => [
@@ -49,6 +65,9 @@ return [
         'semester' => ['label' => 'Semester', 'values' => $semesters],
         'yearly'   => ['label' => 'Yearly',   'values' => $years],
     ],
+
+    // Shown first in the Region list of the add/edit form, for files that cover the whole country.
+    'all_regions' => 'All Regions',
 
     'regions' => [
         'National Capital Region (NCR)',
@@ -74,6 +93,9 @@ return [
     // Allowed upload types and the size limit in kilobytes.
     'extensions' => ['pdf', 'csv', 'xls', 'xlsx', 'doc', 'docx', 'ppt', 'pptx', 'txt', 'odt', 'ods', 'rtf', 'json', 'zip'],
     'max_kb' => 20480,
+
+    // Open Excel files in Google Sheets (needs a public site address; falls back to a table on localhost).
+    'google_sheets_viewer' => env('INDEXING_GOOGLE_SHEETS_VIEWER', true),
 
     // Most files packed into one "Download all" ZIP.
     'bulk_limit' => 200,

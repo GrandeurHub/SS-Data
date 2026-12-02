@@ -31,6 +31,7 @@ class IndexedFileController extends Controller
             'categories' => config('indexing.categories'),
             'periods' => config('indexing.periods'),
             'regions' => config('indexing.regions'),
+            'allRegions' => config('indexing.all_regions'),
             'extensions' => config('indexing.extensions'),
             'maxMb' => $this->uploadLimitMb(),
             'appMaxMb' => config('indexing.max_kb') / 1024,
@@ -198,7 +199,7 @@ class IndexedFileController extends Controller
                 'required',
                 Rule::in(collect(config('indexing.periods.'.(is_string($periodType) ? $periodType : '').'.values', []))->pluck('value')),
             ],
-            'region' => [Rule::requiredIf($this->hasRegion($category)), 'nullable', Rule::in(config('indexing.regions'))],
+            'region' => [Rule::requiredIf($this->hasRegion($category)), 'nullable', Rule::in(array_merge([config('indexing.all_regions')], config('indexing.regions')))],
             'tags' => ['nullable', 'array', 'max:10'],
             'tags.*' => ['string', 'max:30'],
         ];

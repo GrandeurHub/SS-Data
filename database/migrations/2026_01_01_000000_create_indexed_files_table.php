@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->text('description')->nullable();
-            $table->string('category');      // prices | productions | imports | exports
+            $table->string('category');      // prices | productions | imports | exports | others
             $table->string('item');          // Palay, Rice, Fertilizer ...
             $table->string('period_type');   // weekly | monthly | semester | yearly
             $table->string('period_value');  // 1-52 | January-December | 1st/2nd | 1970-2026
