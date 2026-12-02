@@ -1,4 +1,4 @@
-# Agri File Index (Laravel 11/12)
+# Stat Series File Repository (Laravel 11/12)
 
 Copy these files into your Laravel project (same paths), then:
 
