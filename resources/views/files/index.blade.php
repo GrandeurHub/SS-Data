@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Stat Series Data Repository</title>
-    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/favicon-32.png') }}">
-    <link rel="icon" type="image/png" sizes="100x100" href="{{ asset('images/favicon.png') }}">
-    <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
+    <link rel="icon" href="{{ asset('favicon.ico') }}?v=2" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/favicon-32.png') }}?v=2">
+    <link rel="icon" type="image/png" sizes="100x100" href="{{ asset('images/favicon.png') }}?v=2">
+    <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}?v=2">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,10 +44,72 @@
 
 <body class="font-sans text-slate-900 antialiased" x-data="indexer()" x-cloak>
 
+    {{-- Side bar: logo and a side bar button on top, then Data Files, Directories and About.
+         The button minimizes it to an icon rail on large screens and opens it again; on small screens the side bar is a slide-in drawer.
+         The choice is remembered in this browser. --}}
+    <div x-show="mobileNav" x-transition.opacity x-on:click="mobileNav = false" class="fixed inset-0 z-[44] bg-slate-900/40 backdrop-blur-sm lg:hidden" aria-hidden="true"></div>
+
+    <aside id="sidebar" aria-label="Main navigation"
+           class="fixed inset-y-0 left-0 z-[45] flex w-64 flex-col border-r border-emerald-100 bg-emerald-50 shadow-xl transition-[transform,width] duration-200 ease-out lg:shadow-none"
+           :class="[
+               mobileNav ? 'translate-x-0' : '-translate-x-full',
+               'lg:translate-x-0',
+               sidebar === 'collapsed' ? 'lg:w-20' : 'lg:w-64'
+           ]">
+
+        {{-- Logo with the side bar button beside it (ChatGPT style). Minimized: the small "S" logo with the button under it. --}}
+        <div class="flex h-16 shrink-0 items-center justify-between gap-2 px-4"
+             :class="sidebar === 'collapsed' ? 'lg:h-auto lg:flex-col lg:justify-start lg:gap-2 lg:px-2 lg:py-3' : ''">
+            <a href="#data-files" x-on:click.prevent="go('files')" class="block min-w-0" aria-label="Stat Series home">
+                <img src="{{ asset('images/logo-full.png') }}" alt="Stat Series" class="block h-auto w-36 max-w-full object-contain" :class="sidebar === 'collapsed' ? 'lg:hidden' : ''">
+                <img src="{{ asset('images/logo-mark.png') }}" alt="Stat Series" class="hidden h-10 w-10 object-contain" :class="sidebar === 'collapsed' ? 'lg:block' : ''">
+            </a>
+            <button type="button" x-on:click="toggleSidebar()" :aria-expanded="sidebar !== 'collapsed'" aria-controls="sidebar"
+                    :title="sidebar === 'collapsed' ? 'Open side bar' : 'Close side bar'" :aria-label="sidebar === 'collapsed' ? 'Open side bar' : 'Close side bar'"
+                    class="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-emerald-800/70 transition hover:bg-emerald-100 hover:text-emerald-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+            </button>
+        </div>
+
+        {{-- Items --}}
+        <nav class="flex-1 space-y-1 overflow-y-auto overflow-x-hidden p-3" aria-label="Sections">
+            <a href="#data-files" x-on:click.prevent="go('files')" :aria-current="view === 'files' ? 'page' : null"
+               :title="sidebar === 'collapsed' ? 'Data Files' : null" aria-label="Data Files"
+               class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+               :class="[view === 'files' ? 'bg-emerald-600 text-white shadow-sm' : 'text-emerald-900/80 hover:bg-emerald-100 hover:text-emerald-900', sidebar === 'collapsed' ? 'lg:justify-center lg:px-0' : '']">
+                <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+                <span :class="sidebar === 'collapsed' ? 'lg:hidden' : ''">Data Files</span>
+            </a>
+            <a href="#directories" x-on:click.prevent="go('directories')" :aria-current="view === 'directories' ? 'page' : null"
+               :title="sidebar === 'collapsed' ? 'Directories' : null" aria-label="Directories"
+               class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+               :class="[view === 'directories' ? 'bg-emerald-600 text-white shadow-sm' : 'text-emerald-900/80 hover:bg-emerald-100 hover:text-emerald-900', sidebar === 'collapsed' ? 'lg:justify-center lg:px-0' : '']">
+                <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+                <span :class="sidebar === 'collapsed' ? 'lg:hidden' : ''">Directories</span>
+            </a>
+            <a href="#about" x-on:click.prevent="go('about')" :aria-current="view === 'about' ? 'page' : null"
+               :title="sidebar === 'collapsed' ? 'About' : null" aria-label="About"
+               class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+               :class="[view === 'about' ? 'bg-emerald-600 text-white shadow-sm' : 'text-emerald-900/80 hover:bg-emerald-100 hover:text-emerald-900', sidebar === 'collapsed' ? 'lg:justify-center lg:px-0' : '']">
+                <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                <span :class="sidebar === 'collapsed' ? 'lg:hidden' : ''">About</span>
+            </a>
+        </nav>
+    </aside>
+
+    {{-- Everything to the right of the side bar moves over to make room for it. --}}
+    <div class="transition-[padding] duration-200 ease-out"
+         :class="sidebar === 'collapsed' ? 'lg:pl-20' : 'lg:pl-64'">
+
     {{-- Top bar. Upper right: login boxes for guests, account menu once signed in. --}}
     <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur">
         <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
             <div class="flex min-w-0 items-center gap-3">
+                {{-- Small screens: opens the side bar drawer. --}}
+                <button type="button" x-on:click="mobileNav = true" aria-label="Open side bar" title="Open side bar" aria-controls="sidebar" :aria-expanded="mobileNav"
+                        class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-sm transition hover:bg-slate-50 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 lg:hidden">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+                </button>
                 <a href="/" class="shrink-0" aria-label="Stat Series Data Repository home">
                     <img src="{{ asset('images/philrice-logo.png') }}" alt="PhilRice logo" class="h-9 w-9 object-contain">
                 </a>
@@ -130,7 +192,7 @@
     </header>
 
     {{-- Filters, at the top --}}
-    <section class="z-30 border-b border-slate-200 bg-white shadow-sm lg:sticky lg:top-16" aria-label="Filters">
+    <section x-show="view === 'files'" class="z-30 border-b border-slate-200 bg-white shadow-sm lg:sticky lg:top-16" aria-label="Filters">
         <div class="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
 
             <div class="flex flex-wrap items-center justify-between gap-3">
@@ -211,7 +273,7 @@
     </section>
 
     {{-- Results + chart --}}
-    <main class="mx-auto max-w-7xl px-4 pb-24 pt-6 sm:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-8 lg:px-8">
+    <main x-show="view === 'files'" class="mx-auto max-w-7xl px-4 pb-24 pt-6 sm:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-8 lg:px-8">
 
         <div aria-live="polite">
             <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -439,6 +501,123 @@
             </div>
         </aside>
     </main>
+
+    {{-- Directories: every category and item as a folder tree; clicking one opens its files in Data Files --}}
+    <section x-show="view === 'directories'" class="mx-auto max-w-5xl px-4 pb-24 pt-8 sm:px-6 lg:px-8" aria-labelledby="directories-title">
+        <div class="mb-5">
+            <h1 id="directories-title" class="text-lg font-bold tracking-tight">Directories</h1>
+            <p class="text-sm text-slate-500">Browse by category and item. Pick one to see its files in Data Files.</p>
+        </div>
+        <div class="grid gap-4 md:grid-cols-2">
+            <template x-for="(category, key) in categories" :key="'dir-' + key">
+                <div class="rounded-2xl border border-slate-200 bg-white/90 p-4 shadow-sm">
+                    <button type="button" x-on:click="go('files'); setCategory(key)"
+                            class="flex w-full items-center justify-between gap-3 rounded-xl px-2 py-1.5 text-left transition hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">
+                        <span class="flex items-center gap-2.5">
+                            <svg class="h-5 w-5 text-emerald-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6a2 2 0 012-2h4.17a2 2 0 011.41.59L12 6h7a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+                            <span class="text-sm font-bold" x-text="category.label"></span>
+                        </span>
+                        <span class="text-xs font-semibold text-slate-400" x-text="(counts[key] || 0) + ((counts[key] || 0) === 1 ? ' file' : ' files')"></span>
+                    </button>
+                    <ul class="mt-1 ml-4 space-y-0.5 border-l border-slate-200 pl-3">
+                        <template x-for="item in category.items" :key="key + '-' + item">
+                            <li>
+                                <button type="button" x-on:click="openDirectory(key, item)"
+                                        class="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm text-slate-600 transition hover:bg-emerald-50 hover:text-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">
+                                    <svg class="h-4 w-4 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+                                    <span x-text="item"></span>
+                                </button>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+            </template>
+        </div>
+    </section>
+
+    {{-- About --}}
+    <section x-show="view === 'about'" class="mx-auto max-w-4xl px-4 pb-24 pt-8 sm:px-6 lg:px-8" aria-labelledby="about-title">
+        <div class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+            <div class="flex flex-col items-center gap-5 border-b border-slate-100 bg-gradient-to-br from-emerald-50 via-white to-amber-50 px-6 py-10 text-center sm:px-10">
+                <img src="{{ asset('images/logo-full.png') }}" alt="Stat Series" class="h-auto w-64 max-w-full sm:w-80">
+                <div>
+                    <h1 id="about-title" class="text-2xl font-extrabold tracking-tight sm:text-3xl">About Stat Series</h1>
+                    <p class="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+                        The Stat Series Data Repository is the Philippine Rice Research Institute’s index of agricultural statistics files:
+                        prices, production, imports, exports and related data, organized so each file can be found by category, item, period and region.
+                    </p>
+                </div>
+                <button type="button" x-on:click="go('files')"
+                        class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">
+                    Browse the data files
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+            </div>
+
+            <div class="space-y-10 px-6 py-8 sm:px-10">
+                <div>
+                    <h2 class="text-base font-bold tracking-tight">What you will find</h2>
+                    <p class="mt-1 text-sm text-slate-500">Choose a category to jump straight to its files.</p>
+                    <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                        <template x-for="(category, key) in categories" :key="'about-' + key">
+                            <button type="button" x-on:click="go('files'); setCategory(key)"
+                                    class="group rounded-2xl border border-slate-200 bg-white p-4 text-left transition hover:border-emerald-300 hover:bg-emerald-50/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">
+                                <span class="flex items-center justify-between gap-3">
+                                    <span class="flex items-center gap-2">
+                                        <span class="h-2.5 w-2.5 rounded-full" :class="swatch(key)"></span>
+                                        <span class="text-sm font-bold" x-text="category.label"></span>
+                                    </span>
+                                    <span class="text-xs font-semibold text-slate-400 group-hover:text-emerald-700" x-text="(counts[key] || 0) + ((counts[key] || 0) === 1 ? ' file' : ' files')"></span>
+                                </span>
+                                <span class="mt-2 block text-xs leading-relaxed text-slate-500" x-text="category.items.join(' · ')"></span>
+                            </button>
+                        </template>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="text-base font-bold tracking-tight">Finding a file</h2>
+                    <ol class="mt-4 grid gap-3 sm:grid-cols-3">
+                        <li class="rounded-2xl bg-slate-50 p-4">
+                            <span class="grid h-7 w-7 place-items-center rounded-full bg-emerald-600 text-xs font-bold text-white">1</span>
+                            <p class="mt-3 text-sm font-semibold">Pick a category and item</p>
+                            <p class="mt-1 text-xs leading-relaxed text-slate-500">Start with Prices, Productions, Imports, Exports or Others, then narrow to an item.</p>
+                        </li>
+                        <li class="rounded-2xl bg-slate-50 p-4">
+                            <span class="grid h-7 w-7 place-items-center rounded-full bg-emerald-600 text-xs font-bold text-white">2</span>
+                            <p class="mt-3 text-sm font-semibold">Narrow by period</p>
+                            <p class="mt-1 text-xs leading-relaxed text-slate-500">Weekly, monthly, semester or yearly, and by region where the data is reported per region.</p>
+                        </li>
+                        <li class="rounded-2xl bg-slate-50 p-4">
+                            <span class="grid h-7 w-7 place-items-center rounded-full bg-emerald-600 text-xs font-bold text-white">3</span>
+                            <p class="mt-3 text-sm font-semibold">Search by keyword or tag</p>
+                            <p class="mt-1 text-xs leading-relaxed text-slate-500">Type a word from the title or description, or pick a tag, to find files across categories.</p>
+                        </li>
+                    </ol>
+                </div>
+
+                <div>
+                    <h2 class="text-base font-bold tracking-tight">Who can do what</h2>
+                    <dl class="mt-4 divide-y divide-slate-100 rounded-2xl border border-slate-200 text-sm">
+                        <div class="grid gap-1 p-4 sm:grid-cols-[9rem_1fr] sm:gap-4">
+                            <dt class="font-semibold">Guests</dt>
+                            <dd class="text-slate-600">Browse and search the list of files. Spreadsheets cannot be opened or downloaded without logging in.</dd>
+                        </div>
+                        <div class="grid gap-1 p-4 sm:grid-cols-[9rem_1fr] sm:gap-4">
+                            <dt class="font-semibold">Clients</dt>
+                            <dd class="text-slate-600">Everything guests can do, plus opening and downloading files, one at a time or as a ZIP.</dd>
+                        </div>
+                        <div class="grid gap-1 p-4 sm:grid-cols-[9rem_1fr] sm:gap-4">
+                            <dt class="font-semibold">Administrators</dt>
+                            <dd class="text-slate-600">Everything clients can do, plus adding, editing, deleting and restoring files, and managing accounts.</dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </div>{{-- /content next to the side bar --}}
 
     {{-- Upload dialog --}}
     <div x-show="uploading" x-transition.opacity class="fixed inset-0 z-50 grid place-items-center bg-slate-900/50 p-4 backdrop-blur-sm"
@@ -758,6 +937,10 @@
                 accountsLoading: false, savingAccount: false, accountErrors: {},
                 accountForm: { open: false, id: null, name: '', username: '', password: '', role: 'client' },
                 sort: 'date_desc',
+                // Side bar: 'expanded' | 'collapsed' (minimized to icons). mobileNav is the small-screen drawer.
+                sidebar: 'expanded', mobileNav: false,
+                // Which page is showing: 'files' (Data Files), 'directories' or 'about'.
+                view: 'files',
                 selectedIds: [],
                 bulkLimit: boot.bulkLimit,
 
@@ -768,11 +951,55 @@
                 draft: blankDraft(), errors: {}, toast: '',
 
                 init() {
+                    try {
+                        const saved = localStorage.getItem('statseries.sidebar');
+                        if (['expanded', 'collapsed'].includes(saved)) this.sidebar = saved;
+                    } catch (e) { /* storage blocked: keep the default */ }
+
+                    this.view = this.viewFromHash();
+                    const sync = () => { this.view = this.viewFromHash(); };
+                    window.addEventListener('hashchange', sync);
+                    window.addEventListener('popstate', sync);
+                    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') this.mobileNav = false; });
+
                     this.search(true);
                     if (boot.flash) {
                         this.notify(boot.flash, 6000);
                         this.$nextTick(() => this.goToLogin());
                     }
+                },
+
+                viewFromHash() {
+                    const hash = window.location.hash;
+                    return hash === '#about' ? 'about' : (hash === '#directories' ? 'directories' : 'files');
+                },
+
+                /** Switch between the Data Files, Directories and About pages. */
+                go(view) {
+                    this.view = view;
+                    this.mobileNav = false;
+                    const hash = { files: '#data-files', directories: '#directories', about: '#about' }[view];
+                    if (window.location.hash !== hash) history.pushState(null, '', hash);
+                    window.scrollTo({ top: 0 });
+                },
+
+                /** A folder in Directories: show that category and item in Data Files. */
+                openDirectory(category, item) {
+                    this.filters.category = category;
+                    this.filters.item = item;
+                    this.filters.region = '';
+                    this.go('files');
+                    this.search(true);
+                },
+
+                setSidebar(state) {
+                    this.sidebar = state;
+                    try { localStorage.setItem('statseries.sidebar', state); } catch (e) { /* ignore */ }
+                },
+                /** The side bar button: minimize / open on large screens, close the drawer on small screens. */
+                toggleSidebar() {
+                    if (window.matchMedia('(min-width: 1024px)').matches) this.setSidebar(this.sidebar === 'collapsed' ? 'expanded' : 'collapsed');
+                    else this.mobileNav = false;
                 },
 
                 goToLogin() {
