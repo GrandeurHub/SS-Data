@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DataTableController;
 use App\Http\Controllers\IndexedFileController;
 use Illuminate\Support\Facades\Route;
 
@@ -19,6 +20,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [IndexedFileController::class, 'landing'])->name('files.landing');
 Route::get('/files', [IndexedFileController::class, 'index'])->name('files.index');
 Route::get('/files/stats', [IndexedFileController::class, 'stats'])->name('files.stats');
+Route::get('/data-tables', [DataTableController::class, 'index'])->name('data-tables.index');
 
 // Login. The "login" route name is what Laravel's auth middleware redirects guests to.
 Route::get('/login', [AuthController::class, 'show'])->name('login');
@@ -37,6 +39,11 @@ Route::middleware(['auth', 'can:administer'])->group(function () {
     Route::post('/files', [IndexedFileController::class, 'store'])->name('files.store');
     Route::put('/files/{file}', [IndexedFileController::class, 'update'])->name('files.update');
     Route::delete('/files/{file}', [IndexedFileController::class, 'destroy'])->name('files.destroy');
+
+    // The editable table under Directories.
+    Route::post('/data-tables', [DataTableController::class, 'store'])->name('data-tables.store');
+    Route::put('/data-tables/{dataTable}', [DataTableController::class, 'update'])->name('data-tables.update');
+    Route::delete('/data-tables/{dataTable}', [DataTableController::class, 'destroy'])->name('data-tables.destroy');
     Route::post('/files/{id}/restore', [IndexedFileController::class, 'restore'])->whereNumber('id')->name('files.restore');
 
     Route::get('/accounts', [AccountController::class, 'index'])->name('accounts.index');

@@ -48,6 +48,7 @@ class IndexedFileController extends Controller
                 'store' => route('files.store'),
                 'downloadSelected' => route('files.download-selected'),
                 'accounts' => route('accounts.index'),
+                'dataTables' => route('data-tables.index'),
             ],
         ];
 

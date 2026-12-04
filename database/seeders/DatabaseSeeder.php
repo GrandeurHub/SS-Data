@@ -21,5 +21,7 @@ class DatabaseSeeder extends Seeder
                 'role' => User::ROLE_ADMINISTRATOR,
             ]
         );
+
+        $this->call(DataTableSeeder::class);
     }
 }

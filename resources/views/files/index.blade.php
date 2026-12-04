@@ -50,7 +50,7 @@
     <div x-show="mobileNav" x-transition.opacity x-on:click="mobileNav = false" class="fixed inset-0 z-[44] bg-slate-900/40 backdrop-blur-sm lg:hidden" aria-hidden="true"></div>
 
     <aside id="sidebar" aria-label="Main navigation"
-           class="fixed inset-y-0 left-0 z-[45] flex w-64 flex-col border-r border-emerald-100 bg-emerald-50 shadow-xl transition-[transform,width] duration-200 ease-out lg:shadow-none"
+           class="fixed inset-y-0 left-0 z-[45] flex w-64 flex-col border-r border-emerald-200 bg-emerald-100 shadow-xl transition-[transform,width] duration-200 ease-out lg:shadow-none"
            :class="[
                mobileNav ? 'translate-x-0' : '-translate-x-full',
                'lg:translate-x-0',
@@ -66,7 +66,7 @@
             </a>
             <button type="button" x-on:click="toggleSidebar()" :aria-expanded="sidebar !== 'collapsed'" aria-controls="sidebar"
                     :title="sidebar === 'collapsed' ? 'Open side bar' : 'Close side bar'" :aria-label="sidebar === 'collapsed' ? 'Open side bar' : 'Close side bar'"
-                    class="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-emerald-800/70 transition hover:bg-emerald-100 hover:text-emerald-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">
+                    class="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-emerald-800/70 transition hover:bg-emerald-200 hover:text-emerald-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
             </button>
         </div>
@@ -76,21 +76,21 @@
             <a href="#data-files" x-on:click.prevent="go('files')" :aria-current="view === 'files' ? 'page' : null"
                :title="sidebar === 'collapsed' ? 'Data Files' : null" aria-label="Data Files"
                class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
-               :class="[view === 'files' ? 'bg-emerald-600 text-white shadow-sm' : 'text-emerald-900/80 hover:bg-emerald-100 hover:text-emerald-900', sidebar === 'collapsed' ? 'lg:justify-center lg:px-0' : '']">
+               :class="[view === 'files' ? 'bg-emerald-600 text-white shadow-sm' : 'text-emerald-900/80 hover:bg-emerald-200 hover:text-emerald-900', sidebar === 'collapsed' ? 'lg:justify-center lg:px-0' : '']">
                 <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
                 <span :class="sidebar === 'collapsed' ? 'lg:hidden' : ''">Data Files</span>
             </a>
             <a href="#directories" x-on:click.prevent="go('directories')" :aria-current="view === 'directories' ? 'page' : null"
                :title="sidebar === 'collapsed' ? 'Directories' : null" aria-label="Directories"
                class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
-               :class="[view === 'directories' ? 'bg-emerald-600 text-white shadow-sm' : 'text-emerald-900/80 hover:bg-emerald-100 hover:text-emerald-900', sidebar === 'collapsed' ? 'lg:justify-center lg:px-0' : '']">
+               :class="[view === 'directories' ? 'bg-emerald-600 text-white shadow-sm' : 'text-emerald-900/80 hover:bg-emerald-200 hover:text-emerald-900', sidebar === 'collapsed' ? 'lg:justify-center lg:px-0' : '']">
                 <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
                 <span :class="sidebar === 'collapsed' ? 'lg:hidden' : ''">Directories</span>
             </a>
             <a href="#about" x-on:click.prevent="go('about')" :aria-current="view === 'about' ? 'page' : null"
                :title="sidebar === 'collapsed' ? 'About' : null" aria-label="About"
                class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
-               :class="[view === 'about' ? 'bg-emerald-600 text-white shadow-sm' : 'text-emerald-900/80 hover:bg-emerald-100 hover:text-emerald-900', sidebar === 'collapsed' ? 'lg:justify-center lg:px-0' : '']">
+               :class="[view === 'about' ? 'bg-emerald-600 text-white shadow-sm' : 'text-emerald-900/80 hover:bg-emerald-200 hover:text-emerald-900', sidebar === 'collapsed' ? 'lg:justify-center lg:px-0' : '']">
                 <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
                 <span :class="sidebar === 'collapsed' ? 'lg:hidden' : ''">About</span>
             </a>
@@ -102,21 +102,21 @@
          :class="sidebar === 'collapsed' ? 'lg:pl-20' : 'lg:pl-64'">
 
     {{-- Top bar. Upper right: login boxes for guests, account menu once signed in. --}}
-    <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur">
-        <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+    <header class="sticky top-0 z-40 border-b border-emerald-200 bg-emerald-100">
+        <div class="mx-auto flex h-16 max-w-9xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
             <div class="flex min-w-0 items-center gap-3">
                 {{-- Small screens: opens the side bar drawer. --}}
                 <button type="button" x-on:click="mobileNav = true" aria-label="Open side bar" title="Open side bar" aria-controls="sidebar" :aria-expanded="mobileNav"
-                        class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-sm transition hover:bg-slate-50 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 lg:hidden">
+                        class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-emerald-300 bg-white text-emerald-800 shadow-sm transition hover:bg-emerald-200 hover:text-emerald-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 lg:hidden">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
                 </button>
                 <a href="/" class="shrink-0" aria-label="Stat Series Data Repository home">
                     <img src="{{ asset('images/philrice-logo.png') }}" alt="PhilRice logo" class="h-9 w-9 object-contain">
                 </a>
                 <span class="leading-tight {{ auth()->check() ? 'hidden sm:block' : '' }}">
-                    <a href="/" class="block text-sm font-bold tracking-tight sm:text-base">STAT SERIES DATA REPOSITORY</a>
+                    <a href="/" class="block text-sm font-bold tracking-tight text-emerald-950 sm:text-base">STAT SERIES DATA REPOSITORY</a>
                     {{-- Plain text on purpose: not a link. --}}
-                    <span class="hidden text-xs text-slate-500 sm:block">Philippine Rice Research Institute</span>
+                    <span class="hidden text-xs text-emerald-800/70 sm:block">Philippine Rice Research Institute</span>
                 </span>
             </div>
 
@@ -162,7 +162,7 @@
                 @auth
                     <span class="mr-1 hidden text-right leading-tight sm:block">
                         <span class="block max-w-[11rem] truncate text-sm font-semibold">{{ auth()->user()->name }}</span>
-                        <span class="block text-xs text-slate-500">{{ auth()->user()->roleLabel() }}</span>
+                        <span class="block text-xs text-emerald-800/70">{{ auth()->user()->roleLabel() }}</span>
                     </span>
 
                     @can('administer')
@@ -181,7 +181,7 @@
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" title="Log out" aria-label="Log out"
-                                class="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">
+                                class="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-emerald-900/80 transition hover:bg-emerald-200 hover:text-emerald-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">
                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
                             <span class="hidden sm:inline">Log out</span>
                         </button>
@@ -193,7 +193,7 @@
 
     {{-- Filters, at the top --}}
     <section x-show="view === 'files'" class="z-30 border-b border-slate-200 bg-white shadow-sm lg:sticky lg:top-16" aria-label="Filters">
-        <div class="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-9xl px-4 py-4 sm:px-6 lg:px-8">
 
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="flex flex-wrap gap-2" role="group" aria-label="Category">
@@ -273,7 +273,7 @@
     </section>
 
     {{-- Results + chart --}}
-    <main x-show="view === 'files'" class="mx-auto max-w-7xl px-4 pb-24 pt-6 sm:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-8 lg:px-8">
+    <main x-show="view === 'files'" class="mx-auto max-w-9xl px-4 pb-24 pt-6 sm:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-8 lg:px-8">
 
         <div aria-live="polite">
             <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -382,7 +382,7 @@
                                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
                                 </button>
                                 <button type="button" x-show="showDeleted" x-on:click="restore(file)"
-                                        class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-emerald-700">
+                                        class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-800 px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-emerald-700">
                                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8M3 3v5h5"/></svg>
                                     Restore
                                 </button>
@@ -503,40 +503,111 @@
     </main>
 
     {{-- Directories: every category and item as a folder tree; clicking one opens its files in Data Files --}}
-    <section x-show="view === 'directories'" class="mx-auto max-w-5xl px-4 pb-24 pt-8 sm:px-6 lg:px-8" aria-labelledby="directories-title">
-        <div class="mb-5">
-            <h1 id="directories-title" class="text-lg font-bold tracking-tight">Directories</h1>
-            <p class="text-sm text-slate-500">Browse by category and item. Pick one to see its files in Data Files.</p>
-        </div>
-        <div class="grid gap-4 md:grid-cols-2">
-            <template x-for="(category, key) in categories" :key="'dir-' + key">
-                <div class="rounded-2xl border border-slate-200 bg-white/90 p-4 shadow-sm">
-                    <button type="button" x-on:click="go('files'); setCategory(key)"
-                            class="flex w-full items-center justify-between gap-3 rounded-xl px-2 py-1.5 text-left transition hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">
-                        <span class="flex items-center gap-2.5">
-                            <svg class="h-5 w-5 text-emerald-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6a2 2 0 012-2h4.17a2 2 0 011.41.59L12 6h7a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
-                            <span class="text-sm font-bold" x-text="category.label"></span>
-                        </span>
-                        <span class="text-xs font-semibold text-slate-400" x-text="(counts[key] || 0) + ((counts[key] || 0) === 1 ? ' file' : ' files')"></span>
-                    </button>
-                    <ul class="mt-1 ml-4 space-y-0.5 border-l border-slate-200 pl-3">
-                        <template x-for="item in category.items" :key="key + '-' + item">
-                            <li>
-                                <button type="button" x-on:click="openDirectory(key, item)"
-                                        class="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm text-slate-600 transition hover:bg-emerald-50 hover:text-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">
-                                    <svg class="h-4 w-4 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
-                                    <span x-text="item"></span>
-                                </button>
-                            </li>
-                        </template>
-                    </ul>
+    <section x-show="view === 'directories'" class="mx-auto max-w-9xl px-4 pb-24 pt-8 sm:px-6 lg:px-8" aria-labelledby="data-tables-title">
+        {{-- Available Data Tables on Rice Statistics (from the uploaded Excel file). Everyone can read it; only administrators can edit. --}}
+        <div>
+            <div class="mb-3 flex flex-wrap items-end justify-between gap-3">
+                <div>
+                    <h1 id="data-tables-title" class="text-lg font-bold tracking-tight">AVAILABLE DATA TABLES ON RICE STATISTICS</h1>
+                    <p class="text-sm text-slate-500">
+                        <span x-text="dataTablesLoading && !dataTableRows.length ? 'Loading…' : shownDataTableRows().length + (shownDataTableRows().length === 1 ? ' data table' : ' data tables')"></span>
+                        <span x-show="auth.isAdministrator"> &middot; Click any cell to edit it. Enter or clicking away saves, Esc cancels.</span>
+                        <span x-show="!auth.isAdministrator"> &middot; View only. Only an administrator can edit this table.</span>
+                    </p>
                 </div>
-            </template>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="relative block">
+                        <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                        <input type="search" class="field !w-64 !py-1.5 pl-9" placeholder="Search the table" aria-label="Search the data tables" x-model="dataTableSearch">
+                    </span>
+                    <button type="button" x-show="auth.isAdministrator" x-on:click="addDataTableRow()"
+                            class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-3.5 py-1.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                        Add a row
+                    </button>
+                </div>
+            </div>
+
+            <div class="max-h-[82vh] overflow-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+                <table class="min-w-full border-separate border-spacing-0 text-left text-sm">
+                    <thead>
+                        <tr>
+                            <template x-for="column in dataTableColumns" :key="'head-' + column.key">
+                                <th scope="col" class="sticky top-0 z-10 whitespace-nowrap border-b border-emerald-100 bg-emerald-50 px-3 py-2.5 text-xs font-bold uppercase tracking-wide text-emerald-900"
+                                    :class="column.width" x-text="column.label"></th>
+                            </template>
+                            <th scope="col" x-show="auth.isAdministrator" class="sticky top-0 z-10 w-12 border-b border-emerald-100 bg-emerald-50 px-3 py-2.5"><span class="sr-only">Delete</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template x-for="row in shownDataTableRows()" :key="row.id">
+                            <tr :id="'data-table-row-' + row.id" class="odd:bg-white even:bg-slate-50/60">
+                                <template x-for="column in dataTableColumns" :key="row.id + '-' + column.key">
+                                    <td class="border-b border-slate-100 px-3 py-2 align-top" :class="[column.width, auth.isAdministrator ? 'cursor-text hover:bg-emerald-50' : '']"
+                                        :tabindex="auth.isAdministrator ? 0 : null"
+                                        x-on:click="startEditingCell(row, column, $event)"
+                                        x-on:keydown.enter.self="startEditingCell(row, column, $event)">
+
+                                        {{-- Editing this cell --}}
+                                        <template x-if="isEditingCell(row, column)">
+                                            <div>
+                                                <template x-if="editorKind(column) === 'textarea'">
+                                                    <textarea rows="3" class="field !py-1.5" x-model="cellDraft" aria-label="Edit cell"
+                                                              x-init="$nextTick(() => { $el.focus(); $el.select(); })"
+                                                              x-on:keydown.enter="if (!$event.shiftKey) { $event.preventDefault(); saveCell(); }"
+                                                              x-on:keydown.escape.prevent="cancelEditingCell()"
+                                                              x-on:blur="saveCell()"></textarea>
+                                                </template>
+                                                <template x-if="editorKind(column) !== 'textarea'">
+                                                    <input :type="editorKind(column)" class="field !py-1.5" x-model="cellDraft" aria-label="Edit cell"
+                                                           x-init="$nextTick(() => { $el.focus(); if ($el.type === 'text') $el.select(); })"
+                                                           x-on:keydown.enter.prevent="saveCell()"
+                                                           x-on:keydown.escape.prevent="cancelEditingCell()"
+                                                           x-on:blur="saveCell()">
+                                                </template>
+                                            </div>
+                                        </template>
+
+                                        {{-- Showing this cell --}}
+                                        <template x-if="!isEditingCell(row, column)">
+                                            <div class="whitespace-pre-line break-words text-slate-700">
+                                                <template x-if="column.key === 'url'">
+                                                    <div class="space-y-0.5">
+                                                        <template x-for="(link, index) in linksOf(row.url)" :key="index">
+                                                            <div class="max-w-xs truncate">
+                                                                <a x-show="link.href" :href="link.href" target="_blank" rel="noopener noreferrer" class="font-medium text-emerald-700 underline hover:text-emerald-900" :title="link.text" x-text="link.text"></a>
+                                                                <span x-show="!link.href" x-text="link.text"></span>
+                                                            </div>
+                                                        </template>
+                                                    </div>
+                                                </template>
+                                                <template x-if="column.key !== 'url'">
+                                                    <span :class="column.key === 'title' ? 'font-semibold text-slate-900' : ''" x-text="cellText(row, column)"></span>
+                                                </template>
+                                                <span x-show="auth.isAdministrator && !cellText(row, column) && column.key !== 'url'" class="text-slate-300">&mdash;</span>
+                                                <span x-show="auth.isAdministrator && column.key === 'url' && !linksOf(row.url).length" class="text-slate-300">&mdash;</span>
+                                            </div>
+                                        </template>
+                                    </td>
+                                </template>
+                                <td x-show="auth.isAdministrator" class="border-b border-slate-100 px-2 py-2 align-top">
+                                    <button type="button" x-on:click="removeDataTableRow(row)" title="Delete row" aria-label="Delete row"
+                                            class="grid h-8 w-8 place-items-center rounded-lg text-slate-400 transition hover:bg-red-50 hover:text-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-600">
+                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"/></svg>
+                                    </button>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+                <p x-show="dataTablesLoaded && !shownDataTableRows().length" class="px-4 py-10 text-center text-sm text-slate-500">No data tables match your search.</p>
+                <p x-show="dataTablesError" class="px-4 py-10 text-center text-sm font-semibold text-red-600" x-text="dataTablesError"></p>
+            </div>
         </div>
     </section>
 
     {{-- About --}}
-    <section x-show="view === 'about'" class="mx-auto max-w-4xl px-4 pb-24 pt-8 sm:px-6 lg:px-8" aria-labelledby="about-title">
+    <section x-show="view === 'about'" class="mx-auto max-w-6xl px-4 pb-24 pt-8 sm:px-6 lg:px-8" aria-labelledby="about-title">
         <div class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
             <div class="flex flex-col items-center gap-5 border-b border-slate-100 bg-gradient-to-br from-emerald-50 via-white to-amber-50 px-6 py-10 text-center sm:px-10">
                 <img src="{{ asset('images/logo-full.png') }}" alt="Stat Series" class="h-auto w-64 max-w-full sm:w-80">
@@ -944,6 +1015,26 @@
                 selectedIds: [],
                 bulkLimit: boot.bulkLimit,
 
+                // Directories: the editable "Available Data Tables" table.
+                dataTableColumns: [
+                    { key: 'no', label: 'No.', type: 'number', width: 'min-w-[4rem]' },
+                    { key: 'title', label: 'Data Table', type: 'long', width: 'min-w-[24rem]' },
+                    { key: 'tags', label: 'Tags', type: 'long', width: 'min-w-[11rem]' },
+                    { key: 'earliest', label: 'Earliest Data Available', type: 'text', width: 'min-w-[9rem]' },
+                    { key: 'latest', label: 'Latest Data Available', type: 'text', width: 'min-w-[9rem]' },
+                    { key: 'time_scale', label: 'Minimum Time Scale', type: 'text', width: 'min-w-[9rem]' },
+                    { key: 'frequency', label: 'Frequency of Data Gathering', type: 'long', width: 'min-w-[11rem]' },
+                    { key: 'dissemination', label: 'Schedule of Data Dissemination', type: 'long', width: 'min-w-[13rem]' },
+                    { key: 'source', label: 'Source', type: 'text', width: 'min-w-[8rem]' },
+                    { key: 'date_browsed', label: 'Date Browsed', type: 'date', width: 'min-w-[9rem]' },
+                    { key: 'date_downloaded', label: 'Date Downloaded', type: 'date', width: 'min-w-[9rem]' },
+                    { key: 'url', label: 'URL', type: 'long', width: 'min-w-[16rem]' },
+                    { key: 'remarks', label: 'Remarks', type: 'long', width: 'min-w-[14rem]' },
+                ],
+                dataTableRows: [], dataTablesLoaded: false, dataTablesLoading: false, dataTablesError: '',
+                dataTableSearch: '',
+                editingCell: null, cellDraft: '',
+
                 filters: blankFilters(),
                 files: [], total: 0, page: 0, lastPage: 1, loading: false,
 
@@ -957,6 +1048,8 @@
                     } catch (e) { /* storage blocked: keep the default */ }
 
                     this.view = this.viewFromHash();
+                    this.$watch('view', (view) => { if (view === 'directories') this.loadDataTables(); });
+                    if (this.view === 'directories') this.loadDataTables();
                     const sync = () => { this.view = this.viewFromHash(); };
                     window.addEventListener('hashchange', sync);
                     window.addEventListener('popstate', sync);
@@ -990,6 +1083,114 @@
                     this.filters.region = '';
                     this.go('files');
                     this.search(true);
+                },
+
+                // ---- Directories: Available Data Tables -------------------------------------------------
+
+                dataTableUrl(id) { return this.urls.dataTables.replace(/\/$/, '') + (id ? '/' + id : ''); },
+
+                async loadDataTables() {
+                    if (this.dataTablesLoaded || this.dataTablesLoading) return;
+                    this.dataTablesLoading = true;
+                    this.dataTablesError = '';
+                    try {
+                        const response = await fetch(this.urls.dataTables, { headers: { Accept: 'application/json' } });
+                        if (!response.ok) throw new Error('Request failed');
+                        this.dataTableRows = (await response.json()).rows;
+                        this.dataTablesLoaded = true;
+                    } catch (e) {
+                        this.dataTablesError = 'Could not load the data tables. Check your connection and reload the page.';
+                    } finally {
+                        this.dataTablesLoading = false;
+                    }
+                },
+
+                shownDataTableRows() {
+                    const words = this.dataTableSearch.toLowerCase().split(/\s+/).filter(Boolean);
+                    if (!words.length) return this.dataTableRows;
+                    return this.dataTableRows.filter((row) => {
+                        const text = this.dataTableColumns.map((column) => row[column.key] ?? '').join(' ').toLowerCase();
+                        return words.every((word) => text.includes(word));
+                    });
+                },
+
+                cellText(row, column) {
+                    const value = row[column.key];
+                    if (value === null || value === undefined || value === '') return '';
+                    if (column.type !== 'date') return String(value);
+                    const [year, month, day] = String(value).slice(0, 10).split('-').map(Number);
+                    return new Date(year, month - 1, day).toLocaleDateString('en-PH', { day: 'numeric', month: 'short', year: 'numeric' });
+                },
+
+                /** One link per address in the URL cell (some rows hold several, separated by spaces). */
+                linksOf(value) {
+                    return String(value || '').split(/\s+/).filter(Boolean).map((text) => ({ text, href: /^https?:\/\//i.test(text) ? text : '' }));
+                },
+
+                editorKind(column) {
+                    return { date: 'date', number: 'number', long: 'textarea' }[column.type] || 'text';
+                },
+
+                isEditingCell(row, column) {
+                    return !!this.editingCell && this.editingCell.id === row.id && this.editingCell.field === column.key;
+                },
+
+                startEditingCell(row, column, event) {
+                    if (!this.auth.isAdministrator || this.isEditingCell(row, column)) return;
+                    if (event && event.target.closest && event.target.closest('a')) return; // let links open
+                    this.editingCell = { id: row.id, field: column.key };
+                    this.cellDraft = row[column.key] === null || row[column.key] === undefined ? '' : String(row[column.key]);
+                },
+
+                cancelEditingCell() {
+                    this.editingCell = null;
+                },
+
+                /** Saves the cell being edited (Enter or clicking away). The new value shows at once and is put back if the server says no. */
+                async saveCell() {
+                    const cell = this.editingCell;
+                    if (!cell) return;
+                    this.editingCell = null;
+
+                    const row = this.dataTableRows.find((item) => item.id === cell.id);
+                    if (!row) return;
+
+                    const before = row[cell.field];
+                    const value = this.cellDraft.trim();
+                    if (value === (before === null || before === undefined ? '' : String(before))) return;
+
+                    if (cell.field === 'title' && value === '') { this.notify('The data table title cannot be empty.'); return; }
+
+                    row[cell.field] = value === '' ? null : (cell.field === 'no' ? Number(value) : value);
+                    const { ok, status, result } = await this.api('PUT', this.dataTableUrl(row.id), { [cell.field]: value });
+                    if (!ok) {
+                        row[cell.field] = before;
+                        const reason = status === 403 ? 'Only administrators can edit this table.' : (result.errors ? Object.values(result.errors)[0][0] : result.message);
+                        this.notify(reason || 'Could not save the change.');
+                        return;
+                    }
+                    Object.assign(row, result);
+                    this.notify('Saved.', 1500);
+                },
+
+                async addDataTableRow() {
+                    const { ok, result } = await this.api('POST', this.dataTableUrl(), { title: 'New data table' });
+                    if (!ok) { this.notify(result.message || 'Could not add a row.'); return; }
+                    this.dataTableSearch = '';
+                    this.dataTableRows.push(result);
+                    this.$nextTick(() => {
+                        const element = document.getElementById('data-table-row-' + result.id);
+                        if (element) element.scrollIntoView({ block: 'center', behavior: 'smooth' });
+                        this.startEditingCell(result, this.dataTableColumns[1]);
+                    });
+                },
+
+                async removeDataTableRow(row) {
+                    if (!confirm('Delete row ' + (row.no ?? '') + '?\n\n"' + row.title + '"')) return;
+                    const { ok, result } = await this.api('DELETE', this.dataTableUrl(row.id));
+                    if (!ok) { this.notify(result.message || 'Could not delete the row.'); return; }
+                    this.dataTableRows = this.dataTableRows.filter((item) => item.id !== row.id);
+                    this.notify('Row deleted.');
                 },
 
                 setSidebar(state) {
